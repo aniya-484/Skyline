@@ -4,7 +4,8 @@
   "description": "SkyLine - airline management system (Node.js, Express, PostgreSQL)",
   "main": "BackEnd/src/index.js",
   "scripts": {
-    "start": "node BackEnd/src/index.js"
+    "start": "node BackEnd/src/index.js",
+    "create-user": "node scripts/create-user.js"
   },
   "license": "MIT",
   "dependencies": {

@@ -1,4 +1,4 @@
-// Create (or reset) a staff login with a bcrypt-hashed password.
+// Create a staff login with a bcrypt-hashed password. Refuses an email that already exists.
 // Usage:  node scripts/create-user.js staff@example.com "a-strong-password"
 require("dotenv").config();
 const bcrypt = require("bcrypt");
@@ -15,11 +15,16 @@ const pool = require("../BackEnd/src/db");
     process.exit(1);
   }
   const hash = await bcrypt.hash(password, 10);
-  await pool.query(
+  const result = await pool.query(
     `INSERT INTO login (email, password) VALUES ($1, $2)
-     ON CONFLICT (email) DO UPDATE SET password = EXCLUDED.password`,
+     ON CONFLICT (email) DO NOTHING`,
     [email, hash]
   );
+  if (result.rowCount === 0) {
+    console.error(`${email} already exists`);
+    await pool.end();
+    process.exit(1);
+  }
   console.log(`Saved login for ${email}`);
   await pool.end();
 })().catch((e) => { console.error(e.message); process.exit(1); });

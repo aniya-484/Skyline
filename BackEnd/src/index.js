@@ -46,7 +46,7 @@ app.post("/authenticate", async (req, res) => {
       if (result.rows.length > 0) {
           req.session.user = { email }; // Set user session
           console.log('Login successful:', { email });
-          res.redirect('http://127.0.0.1:5500/BackEnd/src/home.html');
+          res.redirect('/home.html');
       } else {
           console.log('Login failed: Invalid email or password');
           res.send('<script>alert("Invalid email or password"); window.location.href = "/login";</script>');

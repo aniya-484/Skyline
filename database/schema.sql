@@ -17,7 +17,7 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Name: cabin; Type: TYPE; Schema: public; Owner: postgres
+-- Name: cabin; Type: TYPE; Schema: public; Owner: -
 --
 
 CREATE TYPE public.cabin AS ENUM (
@@ -27,10 +27,8 @@ CREATE TYPE public.cabin AS ENUM (
 );
 
 
-ALTER TYPE public.cabin OWNER TO postgres;
-
 --
--- Name: gender; Type: TYPE; Schema: public; Owner: postgres
+-- Name: gender; Type: TYPE; Schema: public; Owner: -
 --
 
 CREATE TYPE public.gender AS ENUM (
@@ -40,10 +38,8 @@ CREATE TYPE public.gender AS ENUM (
 );
 
 
-ALTER TYPE public.gender OWNER TO postgres;
-
 --
--- Name: check_aircraft_capacity(); Type: FUNCTION; Schema: public; Owner: postgres
+-- Name: check_aircraft_capacity(); Type: FUNCTION; Schema: public; Owner: -
 --
 
 CREATE FUNCTION public.check_aircraft_capacity() RETURNS trigger
@@ -71,10 +67,8 @@ END;
 $$;
 
 
-ALTER FUNCTION public.check_aircraft_capacity() OWNER TO postgres;
-
 --
--- Name: set_cancellation_datetime(); Type: FUNCTION; Schema: public; Owner: postgres
+-- Name: set_cancellation_datetime(); Type: FUNCTION; Schema: public; Owner: -
 --
 
 CREATE FUNCTION public.set_cancellation_datetime() RETURNS trigger
@@ -87,10 +81,8 @@ END;
 $$;
 
 
-ALTER FUNCTION public.set_cancellation_datetime() OWNER TO postgres;
-
 --
--- Name: update_flight_status(); Type: FUNCTION; Schema: public; Owner: postgres
+-- Name: update_flight_status(); Type: FUNCTION; Schema: public; Owner: -
 --
 
 CREATE FUNCTION public.update_flight_status() RETURNS trigger
@@ -105,10 +97,8 @@ END;
 $$;
 
 
-ALTER FUNCTION public.update_flight_status() OWNER TO postgres;
-
 --
--- Name: update_flight_status_on_cancellation(); Type: FUNCTION; Schema: public; Owner: postgres
+-- Name: update_flight_status_on_cancellation(); Type: FUNCTION; Schema: public; Owner: -
 --
 
 CREATE FUNCTION public.update_flight_status_on_cancellation() RETURNS trigger
@@ -123,10 +113,8 @@ END;
 $$;
 
 
-ALTER FUNCTION public.update_flight_status_on_cancellation() OWNER TO postgres;
-
 --
--- Name: update_seat_availability(); Type: FUNCTION; Schema: public; Owner: postgres
+-- Name: update_seat_availability(); Type: FUNCTION; Schema: public; Owner: -
 --
 
 CREATE FUNCTION public.update_seat_availability() RETURNS trigger
@@ -146,14 +134,12 @@ END;
 $$;
 
 
-ALTER FUNCTION public.update_seat_availability() OWNER TO postgres;
-
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
 --
--- Name: aircrafts; Type: TABLE; Schema: public; Owner: postgres
+-- Name: aircrafts; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.aircrafts (
@@ -164,10 +150,8 @@ CREATE TABLE public.aircrafts (
 );
 
 
-ALTER TABLE public.aircrafts OWNER TO postgres;
-
 --
--- Name: airlines; Type: TABLE; Schema: public; Owner: postgres
+-- Name: airlines; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.airlines (
@@ -178,10 +162,8 @@ CREATE TABLE public.airlines (
 );
 
 
-ALTER TABLE public.airlines OWNER TO postgres;
-
 --
--- Name: bookings; Type: TABLE; Schema: public; Owner: postgres
+-- Name: bookings; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.bookings (
@@ -196,10 +178,8 @@ CREATE TABLE public.bookings (
 );
 
 
-ALTER TABLE public.bookings OWNER TO postgres;
-
 --
--- Name: feedback; Type: TABLE; Schema: public; Owner: postgres
+-- Name: feedback; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.feedback (
@@ -212,10 +192,8 @@ CREATE TABLE public.feedback (
 );
 
 
-ALTER TABLE public.feedback OWNER TO postgres;
-
 --
--- Name: flights; Type: TABLE; Schema: public; Owner: postgres
+-- Name: flights; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.flights (
@@ -232,10 +210,8 @@ CREATE TABLE public.flights (
 );
 
 
-ALTER TABLE public.flights OWNER TO postgres;
-
 --
--- Name: airline_feedback_summary; Type: VIEW; Schema: public; Owner: postgres
+-- Name: airline_feedback_summary; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.airline_feedback_summary AS
@@ -249,10 +225,8 @@ CREATE VIEW public.airline_feedback_summary AS
   GROUP BY al.airline_name;
 
 
-ALTER VIEW public.airline_feedback_summary OWNER TO postgres;
-
 --
--- Name: payments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: payments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.payments (
@@ -264,10 +238,8 @@ CREATE TABLE public.payments (
 );
 
 
-ALTER TABLE public.payments OWNER TO postgres;
-
 --
--- Name: airline_revenue_report; Type: VIEW; Schema: public; Owner: postgres
+-- Name: airline_revenue_report; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.airline_revenue_report AS
@@ -281,10 +253,8 @@ CREATE VIEW public.airline_revenue_report AS
   GROUP BY al.airline_name;
 
 
-ALTER VIEW public.airline_revenue_report OWNER TO postgres;
-
 --
--- Name: airport_crew; Type: TABLE; Schema: public; Owner: postgres
+-- Name: airport_crew; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.airport_crew (
@@ -300,10 +270,8 @@ CREATE TABLE public.airport_crew (
 );
 
 
-ALTER TABLE public.airport_crew OWNER TO postgres;
-
 --
--- Name: airports; Type: TABLE; Schema: public; Owner: postgres
+-- Name: airports; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.airports (
@@ -316,10 +284,8 @@ CREATE TABLE public.airports (
 );
 
 
-ALTER TABLE public.airports OWNER TO postgres;
-
 --
--- Name: baggage; Type: TABLE; Schema: public; Owner: postgres
+-- Name: baggage; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.baggage (
@@ -331,10 +297,8 @@ CREATE TABLE public.baggage (
 );
 
 
-ALTER TABLE public.baggage OWNER TO postgres;
-
 --
--- Name: booked_seats; Type: VIEW; Schema: public; Owner: postgres
+-- Name: booked_seats; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.booked_seats AS
@@ -344,10 +308,8 @@ CREATE VIEW public.booked_seats AS
   GROUP BY flight_id;
 
 
-ALTER VIEW public.booked_seats OWNER TO postgres;
-
 --
--- Name: passengers; Type: TABLE; Schema: public; Owner: postgres
+-- Name: passengers; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.passengers (
@@ -364,10 +326,8 @@ CREATE TABLE public.passengers (
 );
 
 
-ALTER TABLE public.passengers OWNER TO postgres;
-
 --
--- Name: booking_details; Type: VIEW; Schema: public; Owner: postgres
+-- Name: booking_details; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.booking_details AS
@@ -395,10 +355,8 @@ CREATE VIEW public.booking_details AS
      LEFT JOIN public.payments py ON ((b.booking_id = py.booking_id)));
 
 
-ALTER VIEW public.booking_details OWNER TO postgres;
-
 --
--- Name: cancelled_flights; Type: TABLE; Schema: public; Owner: postgres
+-- Name: cancelled_flights; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.cancelled_flights (
@@ -408,10 +366,8 @@ CREATE TABLE public.cancelled_flights (
 );
 
 
-ALTER TABLE public.cancelled_flights OWNER TO postgres;
-
 --
--- Name: cancelled_flights_cancellation_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: cancelled_flights_cancellation_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.cancelled_flights_cancellation_id_seq
@@ -423,17 +379,15 @@ CREATE SEQUENCE public.cancelled_flights_cancellation_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.cancelled_flights_cancellation_id_seq OWNER TO postgres;
-
 --
--- Name: cancelled_flights_cancellation_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: cancelled_flights_cancellation_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.cancelled_flights_cancellation_id_seq OWNED BY public.cancelled_flights.cancellation_id;
 
 
 --
--- Name: delayed_flights; Type: VIEW; Schema: public; Owner: postgres
+-- Name: delayed_flights; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.delayed_flights AS
@@ -457,10 +411,8 @@ CREATE VIEW public.delayed_flights AS
   WHERE ((f.flight_status)::text = 'Delayed'::text);
 
 
-ALTER VIEW public.delayed_flights OWNER TO postgres;
-
 --
--- Name: flight_crew; Type: TABLE; Schema: public; Owner: postgres
+-- Name: flight_crew; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.flight_crew (
@@ -476,10 +428,8 @@ CREATE TABLE public.flight_crew (
 );
 
 
-ALTER TABLE public.flight_crew OWNER TO postgres;
-
 --
--- Name: flight_details; Type: VIEW; Schema: public; Owner: postgres
+-- Name: flight_details; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.flight_details AS
@@ -507,10 +457,8 @@ CREATE VIEW public.flight_details AS
      JOIN public.aircrafts ac ON ((f.aircraft_id = ac.aircraft_id)));
 
 
-ALTER VIEW public.flight_details OWNER TO postgres;
-
 --
--- Name: flight_revenue_report; Type: VIEW; Schema: public; Owner: postgres
+-- Name: flight_revenue_report; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.flight_revenue_report AS
@@ -522,10 +470,8 @@ CREATE VIEW public.flight_revenue_report AS
   GROUP BY b.flight_id;
 
 
-ALTER VIEW public.flight_revenue_report OWNER TO postgres;
-
 --
--- Name: flight_seat_availability; Type: VIEW; Schema: public; Owner: postgres
+-- Name: flight_seat_availability; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.flight_seat_availability AS
@@ -538,22 +484,39 @@ CREATE VIEW public.flight_seat_availability AS
      LEFT JOIN public.booked_seats bs ON ((f.flight_id = bs.flight_id)));
 
 
-ALTER VIEW public.flight_seat_availability OWNER TO postgres;
-
 --
--- Name: login; Type: TABLE; Schema: public; Owner: postgres
+-- Name: login; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.login (
-    email character varying(255),
-    password character varying(255)
+    email character varying(255) NOT NULL,
+    password character varying(255) NOT NULL,
+    login_id integer NOT NULL
 );
 
 
-ALTER TABLE public.login OWNER TO postgres;
+--
+-- Name: login_login_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.login_login_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
 
 --
--- Name: passenger_flight_info; Type: VIEW; Schema: public; Owner: postgres
+-- Name: login_login_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.login_login_id_seq OWNED BY public.login.login_id;
+
+
+--
+-- Name: passenger_flight_info; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.passenger_flight_info AS
@@ -578,10 +541,8 @@ CREATE VIEW public.passenger_flight_info AS
      JOIN public.airlines al ON ((f.airline_id = al.airline_id)));
 
 
-ALTER VIEW public.passenger_flight_info OWNER TO postgres;
-
 --
--- Name: popular_destinations; Type: VIEW; Schema: public; Owner: postgres
+-- Name: popular_destinations; Type: VIEW; Schema: public; Owner: -
 --
 
 CREATE VIEW public.popular_destinations AS
@@ -594,17 +555,22 @@ CREATE VIEW public.popular_destinations AS
   ORDER BY (count(b.booking_id)) DESC;
 
 
-ALTER VIEW public.popular_destinations OWNER TO postgres;
-
 --
--- Name: cancelled_flights cancellation_id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: cancelled_flights cancellation_id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.cancelled_flights ALTER COLUMN cancellation_id SET DEFAULT nextval('public.cancelled_flights_cancellation_id_seq'::regclass);
 
 
 --
--- Name: aircrafts aircrafts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: login login_id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.login ALTER COLUMN login_id SET DEFAULT nextval('public.login_login_id_seq'::regclass);
+
+
+--
+-- Name: aircrafts aircrafts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.aircrafts
@@ -612,7 +578,7 @@ ALTER TABLE ONLY public.aircrafts
 
 
 --
--- Name: airlines airlines_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: airlines airlines_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.airlines
@@ -620,7 +586,7 @@ ALTER TABLE ONLY public.airlines
 
 
 --
--- Name: airport_crew airport_crew_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: airport_crew airport_crew_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.airport_crew
@@ -628,7 +594,7 @@ ALTER TABLE ONLY public.airport_crew
 
 
 --
--- Name: airports airports_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: airports airports_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.airports
@@ -636,7 +602,7 @@ ALTER TABLE ONLY public.airports
 
 
 --
--- Name: baggage baggage_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: baggage baggage_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.baggage
@@ -644,7 +610,7 @@ ALTER TABLE ONLY public.baggage
 
 
 --
--- Name: bookings bookings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -652,7 +618,7 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: bookings bookings_ticket_number_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_ticket_number_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -660,7 +626,15 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: cancelled_flights cancelled_flights_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: cancelled_flights cancelled_flights_flight_id_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cancelled_flights
+    ADD CONSTRAINT cancelled_flights_flight_id_key UNIQUE (flight_id);
+
+
+--
+-- Name: cancelled_flights cancelled_flights_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.cancelled_flights
@@ -668,7 +642,7 @@ ALTER TABLE ONLY public.cancelled_flights
 
 
 --
--- Name: feedback feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: feedback feedback_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.feedback
@@ -676,7 +650,7 @@ ALTER TABLE ONLY public.feedback
 
 
 --
--- Name: flight_crew flight_crew_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flight_crew flight_crew_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flight_crew
@@ -684,7 +658,7 @@ ALTER TABLE ONLY public.flight_crew
 
 
 --
--- Name: flights flights_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flights flights_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flights
@@ -692,7 +666,23 @@ ALTER TABLE ONLY public.flights
 
 
 --
--- Name: passengers passengeremail; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: login login_email_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.login
+    ADD CONSTRAINT login_email_key UNIQUE (email);
+
+
+--
+-- Name: login login_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.login
+    ADD CONSTRAINT login_pkey PRIMARY KEY (login_id);
+
+
+--
+-- Name: passengers passengeremail; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.passengers
@@ -700,7 +690,7 @@ ALTER TABLE ONLY public.passengers
 
 
 --
--- Name: passengers passengers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: passengers passengers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.passengers
@@ -708,7 +698,7 @@ ALTER TABLE ONLY public.passengers
 
 
 --
--- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments
@@ -716,7 +706,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- Name: bookings unique_booking_per_flight; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings unique_booking_per_flight; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -724,7 +714,7 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: bookings unique_booking_per_passenger; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings unique_booking_per_passenger; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -732,126 +722,140 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: idx_airport_crew_airport_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_airport_crew_airport_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_airport_crew_airport_id ON public.airport_crew USING btree (airport_id);
 
 
 --
--- Name: idx_baggage_flight_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_baggage_flight_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_baggage_flight_id ON public.baggage USING btree (flight_id);
 
 
 --
--- Name: idx_baggage_passenger_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_baggage_passenger_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_baggage_passenger_id ON public.baggage USING btree (passenger_id);
 
 
 --
--- Name: idx_bookings_flight_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_bookings_flight_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_bookings_flight_id ON public.bookings USING btree (flight_id);
 
 
 --
--- Name: idx_bookings_flight_seat; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_bookings_flight_seat; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_bookings_flight_seat ON public.bookings USING btree (flight_id, seat_number);
 
 
 --
--- Name: idx_bookings_passenger_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_bookings_passenger_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_bookings_passenger_id ON public.bookings USING btree (passenger_id);
 
 
 --
--- Name: idx_bookings_ticket_number; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_bookings_ticket_number; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_bookings_ticket_number ON public.bookings USING btree (ticket_number);
 
 
 --
--- Name: idx_flight_crew_flight_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_flight_crew_flight_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_flight_crew_flight_id ON public.flight_crew USING btree (flight_id);
 
 
 --
--- Name: idx_flights_aircraft_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_flights_aircraft_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_flights_aircraft_id ON public.flights USING btree (aircraft_id);
 
 
 --
--- Name: idx_flights_airline_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_flights_airline_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_flights_airline_id ON public.flights USING btree (airline_id);
 
 
 --
--- Name: idx_flights_arrival_airport_code; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_flights_arrival_airport_code; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_flights_arrival_airport_code ON public.flights USING btree (arrival_airport_code);
 
 
 --
--- Name: idx_flights_departure_airport_code; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_flights_departure_airport_code; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_flights_departure_airport_code ON public.flights USING btree (departure_airport_code);
 
 
 --
--- Name: idx_passengers_email; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_passengers_email; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_passengers_email ON public.passengers USING btree (email);
 
 
 --
--- Name: idx_payments_booking_id; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_payments_booking_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_payments_booking_id ON public.payments USING btree (booking_id);
 
 
 --
--- Name: bookings after_booking_insert; Type: TRIGGER; Schema: public; Owner: postgres
+-- Name: bookings after_booking_insert; Type: TRIGGER; Schema: public; Owner: -
 --
 
 CREATE TRIGGER after_booking_insert AFTER INSERT ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.update_flight_status();
 
 
 --
--- Name: bookings manage_seat_availability; Type: TRIGGER; Schema: public; Owner: postgres
+-- Name: bookings manage_seat_availability; Type: TRIGGER; Schema: public; Owner: -
 --
 
 CREATE TRIGGER manage_seat_availability AFTER UPDATE ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.update_seat_availability();
 
 
 --
--- Name: bookings trg_check_aircraft_capacity; Type: TRIGGER; Schema: public; Owner: postgres
+-- Name: bookings trg_check_aircraft_capacity; Type: TRIGGER; Schema: public; Owner: -
 --
 
 CREATE TRIGGER trg_check_aircraft_capacity BEFORE INSERT ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.check_aircraft_capacity();
 
 
 --
--- Name: airport_crew airport_crew_airport_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: cancelled_flights trg_flight_cancelled; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_flight_cancelled AFTER INSERT ON public.cancelled_flights FOR EACH ROW EXECUTE FUNCTION public.update_flight_status_on_cancellation();
+
+
+--
+-- Name: cancelled_flights trg_set_cancellation_datetime; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_set_cancellation_datetime BEFORE INSERT ON public.cancelled_flights FOR EACH ROW EXECUTE FUNCTION public.set_cancellation_datetime();
+
+
+--
+-- Name: airport_crew airport_crew_airport_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.airport_crew
@@ -859,7 +863,7 @@ ALTER TABLE ONLY public.airport_crew
 
 
 --
--- Name: baggage baggage_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: baggage baggage_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.baggage
@@ -867,7 +871,7 @@ ALTER TABLE ONLY public.baggage
 
 
 --
--- Name: baggage baggage_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: baggage baggage_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.baggage
@@ -875,7 +879,7 @@ ALTER TABLE ONLY public.baggage
 
 
 --
--- Name: bookings bookings_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -883,7 +887,7 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: bookings bookings_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: bookings bookings_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.bookings
@@ -891,7 +895,7 @@ ALTER TABLE ONLY public.bookings
 
 
 --
--- Name: cancelled_flights cancelled_flights_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: cancelled_flights cancelled_flights_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.cancelled_flights
@@ -899,7 +903,7 @@ ALTER TABLE ONLY public.cancelled_flights
 
 
 --
--- Name: feedback feedback_booking_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: feedback feedback_booking_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.feedback
@@ -907,7 +911,7 @@ ALTER TABLE ONLY public.feedback
 
 
 --
--- Name: feedback feedback_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: feedback feedback_passenger_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.feedback
@@ -915,7 +919,7 @@ ALTER TABLE ONLY public.feedback
 
 
 --
--- Name: flight_crew flight_crew_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flight_crew flight_crew_flight_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flight_crew
@@ -923,7 +927,7 @@ ALTER TABLE ONLY public.flight_crew
 
 
 --
--- Name: flights flights_aircraft_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flights flights_aircraft_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flights
@@ -931,7 +935,7 @@ ALTER TABLE ONLY public.flights
 
 
 --
--- Name: flights flights_airline_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flights flights_airline_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flights
@@ -939,7 +943,7 @@ ALTER TABLE ONLY public.flights
 
 
 --
--- Name: flights flights_arrival_airport_code_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flights flights_arrival_airport_code_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flights
@@ -947,7 +951,7 @@ ALTER TABLE ONLY public.flights
 
 
 --
--- Name: flights flights_departure_airport_code_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: flights flights_departure_airport_code_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.flights
@@ -955,7 +959,7 @@ ALTER TABLE ONLY public.flights
 
 
 --
--- Name: payments payments_booking_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments payments_booking_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments

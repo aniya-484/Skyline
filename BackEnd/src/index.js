@@ -42,8 +42,9 @@ app.post("/authenticate", async (req, res) => {
   console.log('Login attempt:', { email });
 
   try {
-      const result = await pool.query('SELECT * FROM login WHERE email = $1 AND password = $2', [email, password]);
-      if (result.rows.length > 0) {
+      const result = await pool.query('SELECT * FROM login WHERE email = $1', [email]);
+      const user = result.rows[0];
+      if (user && await bcrypt.compare(password, user.password)) {
           req.session.user = { email }; // Set user session
           console.log('Login successful:', { email });
           res.redirect('/home.html');
